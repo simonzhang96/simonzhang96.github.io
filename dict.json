@@ -1064,6 +1064,20 @@
     ]
   },
   {
+    "word": "dom",
+    "meaning": "地点、地方、位置",
+    "gloss": "地点<词根体>",
+    "pos": "名词",
+    "root": "单纯词",
+    "affix": "dom-",
+    "examples": [
+      {
+        "zeksa": "ilekj'efídom vohiomk gevkec.",
+        "translation": "这里不是我们的家。"
+      }
+    ]
+  },
+  {
     "word": "dunl",
     "meaning": "喝、饮用",
     "gloss": "喝<词根体>",
