@@ -1680,6 +1680,20 @@
     ]
   },
   {
+    "word": "kremon",
+    "meaning": "输入、写入",
+    "gloss": "输入<词根体>",
+    "pos": "动词",
+    "root": "单纯词",
+    "affix": "krem-",
+    "examples": [
+      {
+        "zeksa": "nägkremon'tsul zákvoynd mimpolár, davradviyek'g zákvoynd ayakujlo.",
+        "translation": "如果你输入正确的密码，你就可以阅读正确的档案。"
+      }
+    ]
+  },
+  {
     "word": "krus",
     "meaning": "走、步行；行足",
     "gloss": "走<词根体>",
