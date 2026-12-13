@@ -1834,6 +1834,20 @@
     ]
   },
   {
+    "word": "mimi",
+    "meaning": "秘密、不可告知之事",
+    "gloss": "秘密<词根体>",
+    "pos": "名词",
+    "root": "单纯词",
+    "affix": "mim-",
+    "examples": [
+      {
+        "zeksa": "ilbertl'tsul efí mimi läm eral!",
+        "translation": "你不要告诉他这个秘密！"
+      }
+    ]
+  },
+  {
     "word": "mir",
     "meaning": "像、宛如、譬如",
     "gloss": "像<词根体>",
