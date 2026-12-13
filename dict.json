@@ -1512,6 +1512,20 @@
     ]
   },
   {
+    "word": "kol",
+    "meaning": "何、什么 (之物)",
+    "gloss": "何<词根体>",
+    "pos": "名词、代词",
+    "root": "单纯词",
+    "affix": "kol-",
+    "examples": [
+      {
+        "zeksa": "ekj'kol mimpolár? ilvradamas'g ranvi!",
+        "translation": "密钥是什么？我无法启动系统！"
+      }
+    ]
+  },
+  {
     "word": "kujlod",
     "meaning": "坚硬的、坚固的、不易摧毁的",
     "gloss": "~ - <形容词标记>",
