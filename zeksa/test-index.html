@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<!-- 仄克萨语学习 · Created by Simon Zhang and GPT-6 Astra. All rights reserved. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>仄克萨语学习</title>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<style>
+:root{--blue:#00cdf6;--cyan:#59e7ff;--ice:#b4f3ff;--muted:#85c6d4;--amber:#ffda8a;--glow:0 0 20px #56dbff47;
+--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;--ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+--axis:36px;--indent:64px;--radius:26px;--diamond:21px;--inset:22px;--row:48px;--logo:clamp(64px,14vw,150px);background:#000;color:var(--cyan);font:16px/1.8 var(--ui)}
+*,*::before,*::after{box-sizing:border-box}
+body{width:min(82%,1120px);margin:0 auto;min-height:100svh;display:flex;flex-direction:column;overflow-wrap:anywhere}
+h1,h2,p{margin:0;font-weight:400}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.locators{--dx:min(5vw,10svh,110px);--dy:var(--dx);position:fixed;inset:clamp(13px,2.1vw,44px);z-index:4;color:var(--blue);pointer-events:none}
+.locators i{position:absolute;top:0;left:0;width:13px;height:6px;background:currentColor;box-shadow:0 0 16px #63e7ff5c;--x:var(--dx);--y:var(--dy)}
+.locators i:nth-child(even){left:auto;right:0;--x:calc(0px - var(--dx))}
+.locators i:nth-child(n+3){top:auto;bottom:0;--y:calc(0px - var(--dy))}
+nav{display:flex;padding:12px 0;font-size:15px;color:var(--blue)}
+nav a{min-height:40px;padding-inline:8px;display:flex;align-items:center}
+nav a:hover{color:#fff;text-shadow:var(--glow)}
+main{padding:clamp(16px,6svh,72px) 0 24px}
+header{display:flex;gap:clamp(15px,2vw,31px);align-items:flex-end;margin-bottom:24px}
+header img{width:var(--logo);height:var(--logo);object-fit:contain;flex:none;margin:calc(var(--logo) * -.14) calc(var(--logo) * -.06) calc(var(--logo) * -.15) calc(var(--logo) * -.13);filter:url(#night) saturate(1.3) brightness(1.12) drop-shadow(0 0 10px #9ee6ff29)}
+.mast{flex:1;position:relative;padding-bottom:12px}
+.mast::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:var(--blue);transform-origin:left}
+h1{font-size:clamp(28px,7vw,66px);line-height:1.2;color:var(--blue);text-shadow:var(--glow)}
+.intro{color:var(--ice);font-size:clamp(16px,2.4vw,20px);margin-bottom:28px}
+.entry{position:relative;display:grid;grid-template-columns:var(--indent) minmax(0,1fr);row-gap:8px;padding:var(--inset) var(--axis) var(--inset) 0;margin-bottom:22px;border:1px solid var(--ice);border-radius:var(--radius)}
+.entry.lined{border-color:transparent}
+.entry>:not(.outline){grid-column:2}
+.entry::before{content:"";position:absolute;width:var(--diamond);height:var(--diamond);left:calc(var(--axis) - var(--diamond) / 2);top:calc(var(--inset) + (var(--row) - var(--diamond)) / 2);background:#fff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.entry::after{content:"";position:absolute;width:1px;left:var(--axis);top:calc(var(--inset) + var(--row));bottom:calc(var(--inset) + (var(--row) - var(--diamond)) / 2);background:#d8f9ff;opacity:.86;transform-origin:top}
+.outline{position:absolute;pointer-events:none;top:-.5px;left:-.5px;width:calc(100% + 1px);height:calc(100% + 1px);overflow:visible;fill:none;stroke:var(--ice)}
+.outline rect{rx:var(--radius);ry:var(--radius)}
+.entry h2{font-size:clamp(20px,3vw,30px);line-height:var(--row);text-shadow:var(--glow)}
+.entry p{color:var(--ice);max-width:44em}
+.links{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--amber)}
+.links a:hover{color:#fff;text-decoration:underline}
+.read-more{color:var(--amber);font-size:15px}
+.article-link:hover,.article-link:focus-visible{box-shadow:0 0 16px #00cffa2b}
+.article-link:hover .outline,.article-link:focus-visible .outline{stroke:#fff}
+.article-link:hover h2{color:#fff}
+footer{margin-top:auto}
+.footer{font:13px/1.5 var(--mono);color:var(--muted);text-align:center;margin:18px 0 32px}
+@font-face{font-family:"ZeksaFont";src:url("/fonts/Zeksa Ajkrus.ttf") format("truetype");font-display:swap}
+.zeksa{font-family:"ZeksaFont",sans-serif}
+@media (prefers-reduced-motion:no-preference){
+.locators i{animation:locate 385ms cubic-bezier(.35,.06,.22,1) backwards}
+header img{animation:light .2s .4s ease-out backwards}
+.mast::after{animation:rule .31s .4s cubic-bezier(.23,.7,.35,1) backwards}
+.outline rect{animation:trace .24s var(--lag,0s) cubic-bezier(.25,.05,.33,1) backwards}
+.entry::before{animation:light 82ms calc(var(--lag,0s) + 58ms) backwards}
+.entry::after{animation:extend 177ms calc(var(--lag,0s) + 99ms) ease-out backwards}
+}
+@keyframes locate{from{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes light{from{opacity:0}}
+@keyframes rule{from{transform:scaleX(0)}}
+@keyframes trace{from{stroke-dasharray:1 1;stroke-dashoffset:-1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}
+@keyframes extend{from{transform:scaleY(0)}}
+@media (max-width:640px){:root{--axis:24px;--indent:44px;--inset:15px;--row:34px;--radius:18px;--diamond:14px}body{width:88%}body>.locators{inset:10px 8px;--dx:4vw}body>.locators i{width:8px;height:4px}header{gap:12px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><filter id="night" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -2 -2 -2 1 0" result="ink"/><feComposite in="ink" in2="SourceGraphic" operator="atop"/></filter></svg>
+  <span class="locators" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <nav><a href="/"><span data-write="655,195">返回主页</span></a></nav>
+  <main>
+    <header class="page-header">
+      <img src="/resources/zeksalogo4black.png" alt="仄克萨标识">
+      <div class="mast"><h1 data-write="400,300">仄克萨语学习</h1></div>
+    </header>
+    <p class="intro" data-write="600,320">点击下方文章，进入学习。</p>
+    <section class="entry introduction" aria-labelledby="about-zeksa">
+      <h2 id="about-zeksa">关于仄克萨语</h2>
+      <p>仄克萨语有专用的字母，也可以用拉丁字母转写。配套词典支持两种字母的显示切换，并提供词义、词类、构词信息和例句，便于结合学习文章对照查阅。</p>
+      <div class="links">
+        <a href="1-1.html">开始学习 →</a>
+        <a href="https://database.conlang.org/view/?conlang=2801">Conlang Database →</a>
+      </div>
+    </section>
+
+    <section aria-label="学习文章">
+      <!-- 此列表由 update_articles.py 从文章中生成，无需手动维护。 -->
+      <!-- ARTICLES:START -->
+      <a class="entry article-link" href="1-1.html">
+        <h2>1. 1 - 拼读辅音</h2>
+        <p>——“音形成文”：如何记住仄克萨字母的辅音字形？</p>
+        <span class="read-more">阅读文章 →</span>
+      </a>
+      <!-- ARTICLES:END -->
+    </section>
+  </main>
+  <footer>
+    <p class="footer" data-write="1300,240">© 2026 Simon Zhang · Drekomka</p>
+  </footer>
+<script>
+document.querySelectorAll('.entry').forEach((card,i)=>{
+  const lag=800+Math.min(i,4)*120;
+  card.style.setProperty('--lag',lag+'ms');
+  card.insertAdjacentHTML('afterbegin','<svg class="outline" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg>');
+  card.classList.add('lined');
+  card.querySelectorAll('h2,p,.links a,.read-more').forEach((t,k)=>t.dataset.write=(lag+95+k*35)+',300');
+});
+</script>
+<script>
+(()=>{
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!Element.prototype.animate)return;
+for(const el of document.querySelectorAll('[data-write]')){
+  const [delay,max]=el.dataset.write.split(',').map(Number),box=el.getBoundingClientRect();
+  const lh=parseFloat(getComputedStyle(el).lineHeight)||box.height,range=document.createRange();
+  const walk=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),easing='steps(1,end)';
+  const frames=[{clipPath:'inset(0 100% 0 0)',easing}];
+  for(let node;(node=walk.nextNode());){
+    let i=0;
+    for(const ch of node.data){
+      range.setStart(node,i);i+=ch.length;range.setEnd(node,i);
+      if(!ch.trim())continue;
+      const r=range.getBoundingClientRect(),x=r.right-box.left;
+      const y=Math.max(0,Math.floor((r.top+r.height/2-box.top)/lh))*lh,top=y?y+'px':'-24px';
+      frames.push({clipPath:`polygon(-24px -24px,110% -24px,110% ${top},${x}px ${top},${x}px ${y+lh}px,-24px ${y+lh}px)`,easing});
+    }
+  }
+  if(frames.length>1)el.animate(frames,{delay,duration:Math.min(max,(frames.length-1)*50),fill:'backwards'});
+}
+})();
+</script>
+</body>
+</html>
