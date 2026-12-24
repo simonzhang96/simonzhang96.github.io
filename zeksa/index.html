@@ -42,8 +42,12 @@ h1{font-size:clamp(28px,7vw,66px);line-height:1.2;color:var(--blue);text-shadow:
 .outline rect{rx:var(--radius);ry:var(--radius)}
 .entry h2{font-size:clamp(20px,3vw,30px);line-height:var(--row);text-shadow:var(--glow)}
 .entry p{color:var(--ice);max-width:44em}
-.links{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--amber)}
-.links a:hover{color:#fff;text-decoration:underline}
+.introduction{margin-bottom:36px}
+.introduction h2{font-size:clamp(20px,3vw,30px);margin-bottom:8px;text-shadow:var(--glow)}
+.introduction p{color:var(--ice);max-width:44em;margin-bottom:14px}
+.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px}
+.links a{min-height:44px;display:flex;align-items:center;padding:0 20px;border:1px solid var(--ice);border-radius:999px}
+.links a:hover,.links a:focus-visible{color:#fff;border-color:#fff;box-shadow:0 0 16px #00cffa2b}
 .read-more{color:var(--amber);font-size:15px}
 .article-link:hover,.article-link:focus-visible{box-shadow:0 0 16px #00cffa2b}
 .article-link:hover .outline,.article-link:focus-visible .outline{stroke:#fff}
@@ -54,6 +58,7 @@ footer{margin-top:auto}
 .zeksa{font-family:"ZeksaFont",sans-serif}
 @media (prefers-reduced-motion:no-preference){
 .locators i{animation:locate 385ms cubic-bezier(.35,.06,.22,1) backwards}
+.links a{animation:light .2s .75s ease-out backwards}
 header img{animation:light .2s .4s ease-out backwards}
 .mast::after{animation:rule .31s .4s cubic-bezier(.23,.7,.35,1) backwards}
 .outline rect{animation:trace .24s var(--lag,0s) cubic-bezier(.25,.05,.33,1) backwards}
@@ -78,12 +83,12 @@ header img{animation:light .2s .4s ease-out backwards}
       <div class="mast"><h1 data-write="400,300">仄克萨语学习</h1></div>
     </header>
     <p class="intro" data-write="600,320">点击下方文章，进入学习。</p>
-    <section class="entry introduction" aria-labelledby="about-zeksa">
+    <section class="introduction" aria-labelledby="about-zeksa">
       <h2 id="about-zeksa">关于仄克萨语</h2>
-      <p>仄克萨语有专用的字母，也可以用拉丁字母转写。配套词典支持两种字母的显示切换，并提供词义、词类、构词信息和例句，便于结合学习文章对照查阅。</p>
+      <p>仄克萨语（Zeksa）是一门始于 2022 年的 conlang。它拥有独特的文字、语法和构词文化。这里的文章会从认读字母开始，带你逐步走进这门语言和它背后的世界。</p>
       <div class="links">
-        <a href="1-1.html">开始学习 →</a>
-        <a href="https://database.conlang.org/view/?conlang=2801">Conlang Database →</a>
+        <a href="1-1.html"><span>开始学习 →</span></a>
+        <a href="https://database.conlang.org/view/?conlang=2801"><span>Conlang Database →</span></a>
       </div>
     </section>
 
@@ -102,12 +107,16 @@ header img{animation:light .2s .4s ease-out backwards}
     <p class="footer" data-write="1300,240">© 2026 Simon Zhang · Drekomka</p>
   </footer>
 <script>
-document.querySelectorAll('.entry').forEach((card,i)=>{
-  const lag=800+Math.min(i,4)*120;
+function decorate(card,lag){
   card.style.setProperty('--lag',lag+'ms');
   card.insertAdjacentHTML('afterbegin','<svg class="outline" aria-hidden="true"><rect width="100%" height="100%" pathLength="1"/></svg>');
   card.classList.add('lined');
-  card.querySelectorAll('h2,p,.links a,.read-more').forEach((t,k)=>t.dataset.write=(lag+95+k*35)+',300');
+}
+document.querySelectorAll('.introduction h2,.introduction p,.links span').forEach((t,k)=>t.dataset.write=(700+k*60)+',300');
+document.querySelectorAll('.entry').forEach((card,i)=>{
+  const lag=950+Math.min(i,4)*120;
+  decorate(card,lag);
+  card.querySelectorAll('h2,p,.read-more').forEach((t,k)=>t.dataset.write=(lag+95+k*35)+',300');
 });
 </script>
 <script>
@@ -130,6 +139,44 @@ for(const el of document.querySelectorAll('[data-write]')){
   }
   if(frames.length>1)el.animate(frames,{delay,duration:Math.min(max,(frames.length-1)*50),fill:'backwards'});
 }
+})();
+</script>
+<script>
+/* 打开页面时直接读取仓库里的文章；任何一步失败都保留 update_articles.py 生成的静态列表。收录规则与该脚本一致。 */
+(async()=>{
+  const list=document.querySelector('section[aria-label="学习文章"]');
+  const clean=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
+  try{
+    const res=await fetch('https://api.github.com/repos/simonzhang96/simonzhang96.github.io/contents/zeksa');
+    if(!res.ok)return;
+    const names=(await res.json()).map(f=>f.name)
+      .filter(n=>n.endsWith('.html')&&n!=='index.html'&&n!=='article-template.html')
+      .sort((a,b)=>b.localeCompare(a,undefined,{numeric:true}));
+    const items=(await Promise.all(names.map(async name=>{
+      const page=await fetch(encodeURIComponent(name),{cache:'no-cache'});
+      if(!page.ok)return null;
+      const doc=new DOMParser().parseFromString(await page.text(),'text/html');
+      const draft=doc.querySelector('meta[name="zeksa-draft" i]');
+      if(!doc.querySelector('article.article-body')||draft?.content.toLowerCase()==='true')return null;
+      doc.querySelectorAll('br').forEach(br=>br.replaceWith(' '));
+      let title=clean(doc.querySelector('h1')),intro=clean(doc.querySelector('.page-header .intro'))||(doc.querySelector('meta[name="description" i]')?.content||'').trim();
+      if(!title||title==='【文章标题】')title=name.replace(/\.html$/,'');
+      if(intro==='【文章简介】')intro='';
+      return {href:encodeURIComponent(name),title,intro};
+    }))).filter(Boolean);
+    const shown=[...list.querySelectorAll('.article-link')].map(a=>[a.getAttribute('href'),clean(a.querySelector('h2')),clean(a.querySelector('p'))]);
+    if(!items.length||JSON.stringify(shown)===JSON.stringify(items.map(i=>[i.href,i.title,i.intro])))return;
+    list.replaceChildren(...items.map(({href,title,intro})=>{
+      const a=document.createElement('a');
+      a.className='entry article-link';a.href=href;
+      for(const [tag,text,cls] of [['h2',title],['p',intro],['span','阅读文章 →','read-more']]){
+        if(!text)continue;
+        const el=document.createElement(tag);el.textContent=text;if(cls)el.className=cls;a.append(el);
+      }
+      decorate(a,0);
+      return a;
+    }));
+  }catch(e){console.warn('文章列表未能实时刷新',e);}
 })();
 </script>
 </body>
