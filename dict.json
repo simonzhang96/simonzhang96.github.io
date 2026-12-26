@@ -1288,6 +1288,20 @@
     ]
   },
   {
+    "word": "tre",
+    "meaning": "大声喊、吼叫",
+    "gloss": "单纯词",
+    "pos": "动词",
+    "root": "单纯词",
+    "affix": "tre-",
+    "examples": [
+      {
+        "zeksa": "tre! kiuestiár'g tsulomk trealm!",
+        "translation": "喊！他们可能会听到你的叫声！"
+      }
+    ]
+  },
+  {
     "word": "gahom",
     "meaning": "疲劳、疲惫",
     "gloss": "疲劳<词根体>",
