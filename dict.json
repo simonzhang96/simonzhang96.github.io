@@ -756,6 +756,20 @@
     ]
   },
   {
+    "word": "besaluvë",
+    "meaning": "感谢、谢谢",
+    "gloss": "未来<词缀体> - 给予<词根变体>",
+    "pos": "感叹词、名词",
+    "root": "复合词",
+    "affix": "无",
+    "examples": [
+      {
+        "zeksa": "besaluvë, xor tsulomk viyek.",
+        "translation": "感谢你的阅览。"
+      }
+    ]
+  },
+  {
     "word": "bertlomka",
     "meaning": "语言、连接的话语",
     "gloss": "说<词缀体> - 连接<词根体>",
