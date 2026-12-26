@@ -2408,6 +2408,20 @@
     ]
   },
   {
+    "word": "sarvlu",
+    "meaning": "给予、赠予",
+    "gloss": "给予<词根体>",
+    "pos": "动词",
+    "root": "单纯词",
+    "affix": "sarvl-",
+    "examples": [
+      {
+        "zeksa": "sarvlu'vohi kmavó läm ajkrusmetav, ilzug'erali äntadkev.",
+        "translation": "我们将货物赠予了远征队，他们没有物资。"
+      }
+    ]
+  },
+  {
     "word": "sa",
     "meaning": "是的、对",
     "gloss": "N/A",
