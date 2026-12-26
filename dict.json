@@ -2492,6 +2492,20 @@
     ]
   },
   {
+    "word": "sil",
+    "meaning": "零、0",
+    "gloss": "零<词根体>",
+    "pos": "基数词",
+    "root": "单纯词",
+    "affix": "zë-",
+    "examples": [
+      {
+        "zeksa": "ekj'polár sil, än, nu hte.",
+        "translation": "数字是零、一、二、三。"
+      }
+    ]
+  },
+  {
     "word": "sucya",
     "meaning": "减弱、削弱；减少量",
     "gloss": "减弱<词根体>",
