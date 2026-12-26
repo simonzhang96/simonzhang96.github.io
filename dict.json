@@ -714,6 +714,20 @@
     ]
   },
   {
+    "word": "än",
+    "meaning": "一、1",
+    "gloss": "一<词根体>",
+    "pos": "基数词",
+    "root": "单纯词",
+    "affix": "än-",
+    "examples": [
+      {
+        "zeksa": "ek'än alz\" cevdëm afí drakol.",
+        "translation": "那个堡垒里有一个人。"
+      }
+    ]
+  },
+  {
     "word": "ø",
     "meaning": "<直接宾语标记>",
     "gloss": "<直接宾语标记>",
